@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⚽ WIN MOMEN ⚽</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    font-family:Tahoma, Arial;
+    text-align:center;
+    color:white;
+    background:url("https://images.unsplash.com/photo-1508098682722-e99c643e7f0b?auto=format&fit=crop&w=1950&q=80");
+    background-size:cover;
+    background-position:center;
+    overflow:hidden;
+}
+
+.overlay{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.55);
+    top:0;
+    left:0;
+}
+
+/* الاسماء */
+.names{
+    position:absolute;
+    top:30px;
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    padding:0 60px;
+    box-sizing:border-box;
+    font-size:55px;
+    font-weight:bold;
+    text-shadow:0 0 20px #00ffea;
+}
+
+.left{ color:#ff0000; }   /* قلبظ */
+.right{ color:#00ffea; }  /* مؤمن */
+
+/* الكورة */
+.ball{
+    width:170px;
+    height:170px;
+    background:white;
+    border-radius:50%;
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    cursor:pointer;
+    box-shadow:0 0 50px white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:75px;
+    transition:0.3s;
+}
+
+.ball:hover{
+    transform:translate(-50%,-50%) scale(1.2) rotate(20deg);
+}
+
+/* شريط النتيجة */
+.score-container{
+    position:absolute;
+    bottom:80px;
+    width:70%;
+    left:15%;
+}
+
+.score-bar{
+    background:white;
+    height:40px;
+    border-radius:30px;
+    overflow:hidden;
+}
+
+.score-fill{
+    background:linear-gradient(90deg,#00ffea,#00ff00);
+    width:11%;
+    height:100%;
+    border-radius:30px;
+    transition:0.5s;
+}
+
+.score-text{
+    margin-top:15px;
+    font-size:30px;
+    font-weight:bold;
+    text-shadow:0 0 15px black;
+}
+
+.goal-text{
+    position:absolute;
+    top:40%;
+    width:100%;
+    font-size:90px;
+    font-weight:bold;
+    color:yellow;
+    text-shadow:0 0 40px red;
+    opacity:0;
+    transition:0.4s;
+}
+
+/* اهتزاز */
+@keyframes shake {
+  0% { transform: translate(1px, 1px); }
+  25% { transform: translate(-2px, 2px); }
+  50% { transform: translate(2px, -2px); }
+  75% { transform: translate(-1px, -1px); }
+  100% { transform: translate(1px, -2px); }
+}
+.shake{
+    animation:shake 0.4s;
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<div class="names">
+    <div class="left">قلبظ</div>
+    <div class="right">مؤمن</div>
+</div>
+
+<div class="goal-text" id="goalText">جوووووول ⚽🔥</div>
+
+<div class="ball" onclick="goal()">⚽</div>
+
+<div class="score-container">
+    <div class="score-bar">
+        <div class="score-fill" id="scoreFill"></div>
+    </div>
+    <div class="score-text" id="scoreText">فوز لمؤمن 11 من أصل 100</div>
+</div>
+
+<audio id="goalSound">
+<source src="https://assets.mixkit.co/sfx/preview/mixkit-football-crowd-cheer-1010.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+var score = 11;
+
+function goal(){
+    var sound = document.getElementById("goalSound");
+    var text = document.getElementById("goalText");
+    var fill = document.getElementById("scoreFill");
+    var scoreText = document.getElementById("scoreText");
+
+    sound.play();
+    text.style.opacity = "1";
+    document.body.classList.add("shake");
+
+    setTimeout(function(){
+        text.style.opacity = "0";
+        document.body.classList.remove("shake");
+    },1500);
+
+    if(score < 100){
+        score += 5;
+        if(score > 100) score = 100;
+        fill.style.width = score + "%";
+        scoreText.innerHTML = "فوز لمؤمن " + score + " من أصل 100";
+    }
+
+    if(score == 100){
+        scoreText.innerHTML = "🔥 مؤمن اكتسح المباراة 🔥";
+    }
+}
+</script>
+
+</body>
+</html>
